@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 理想恋人 · 四维人格测试</title>
+    <!-- 柔和现代的字体与基础样式 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e9 0%, #fff4e9 100%);
+            font-family: "Quicksand", sans-serif;
+            color: #3d3d3d;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* 主卡片 — 温润质感 */
+        .test-card {
+            max-width: 950px;
+            width: 100%;
+            background-color: rgba(255, 250, 240, 0.8);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 245, 235, 0.75);
+            border-radius: 42px;
+            box-shadow: 0 30px 50px rgba(180, 130, 100, 0.15), 0 10px 25px rgba(0, 0, 0, 0.05), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 235, 215, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #6e503b;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h1 span {
+            background: #ebd9cc;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #5a4030;
+            letter-spacing: 0.3px;
+            border: 1px solid #fff1e0;
+        }
+
+        .subhead {
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: #9b7c68;
+            margin-bottom: 2.5rem;
+            border-left: 4px solid #e3c6b2;
+            padding-left: 1.2rem;
+            background: rgba(235, 220, 208, 0.3);
+            border-radius: 0 20px 20px 0;
+        }
+
+        /* 进度条与计数器 */
+        .progress-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .q-counter {
+            background: #efe2d5;
+            border-radius: 60px;
+            padding: 0.5rem 1.4rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #5f4636;
+            border: 1px solid #fff2e6;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.7);
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 12px;
+            background: #e7d6c8;
+            border-radius: 30px;
+            box-shadow: inset 0 2px 4px rgba(130, 80, 50, 0.1);
+            max-width: 500px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 12px;
+            background: linear-gradient(90deg, #dbb79b, #c99e7c);
+            border-radius: 30px;
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 6px #e0b69b;
+        }
+
+        /* 题目卡片 */
+        .question-container {
+            background: rgba(255, 248, 240, 0.7);
+            border-radius: 40px;
+            padding: 2rem 1.8rem;
+            margin-bottom: 2.3rem;
+            box-shadow: 0 10px 20px rgba(160, 120, 80, 0.1);
+            border: 1px solid #ffefe1;
+        }
+
+        .question-text {
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: #4f3e32;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-item {
+            background: #ffffffc9;
+            border-radius: 30px;
+            border: 1.5px solid #f0decf;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0.8rem 0.8rem 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            min-height: 90px;
+        }
+
+        .option-item:hover {
+            background: #fdefe2;
+            border-color: #dbb29b;
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px rgba(190, 140, 100, 0.15);
+        }
+
+        .option-item.selected {
+            background: #eddacb;
+            border-color: #b78867;
+            box-shadow: 0 5px 15px #e7c6b0;
+        }
+
+        .option-item input[type="radio"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #caad95;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            position: relative;
+            cursor: pointer;
+            transition: 0.1s;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .option-item input[type="radio"]:checked {
+            background: #b2774d;
+            border-color: #9b613b;
+            box-shadow: 0 0 0 3px #f0d5c0 inset;
+        }
+
+        .option-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #4d392a;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        /* 按钮组 */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #efe1d2;
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2rem;
+            font-family: "Quicksand", sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #553f30;
+            cursor: pointer;
+            box-shadow: 0 8px 15px #decbbd, 0 2px 5px #fff5e8 inset;
+            transition: 0.15s;
+            border: 1px solid #ffefe3;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 8px #c9b09d;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            filter: grayscale(30%);
+            pointer-events: none;
+            transform: none;
+        }
+
+        .restart-btn {
+            background: #e9cfbc;
+            color: #4e3d30;
+            box-shadow: 0 5px 0 #bc9e89, 0 5px 15px #dac1af;
+        }
+
+        /* 结果区域 */
+        .result-panel {
+            margin-top: 2rem;
+            background: #ffeede;
+            border-radius: 38px;
+            padding: 2rem 2rem 2.2rem;
+            text-align: center;
+            border: 2px solid #f3d8c4;
+            box-shadow: inset 0 0 0 2px #ffffff85;
+        }
+
+        .result-badge {
+            background: #f3d8c2;
+            width: fit-content;
+            margin: 0 auto 1.8rem;
+            padding: 0.5rem 2.5rem;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #5f3c24;
+            letter-spacing: 1px;
+            border: 2px solid white;
+        }
+
+        .personality-desc {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin: 0.5rem 0 1rem;
+            color: #422f21;
+        }
+
+        .detail-text {
+            font-size: 1.2rem;
+            color: #5f4b3c;
+            max-width: 550px;
+            margin: 0.8rem auto 1.5rem;
+            background: #fffcf5;
+            padding: 1.2rem;
+            border-radius: 36px;
+            border: 1px solid #ffe1cb;
+        }
+
+        .reload-icon {
+            background: #eed6c2;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 5px 0 #ba9b84;
+            transition: 0.1s;
+        }
+
+        .reload-icon:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #ba9b84;
+        }
+
+        /* 辅助隐藏类 */
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            margin-top: 1.8rem;
+            font-size: 0.9rem;
+            color: #ab8d79;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* 自动跳转提示 */
+        .auto-next-tip {
+            font-size: 0.95rem;
+            color: #b28b72;
+            margin-top: 0.8rem;
+            text-align: right;
+            font-style: italic;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card" id="testCard">
+        <h1>
+            💞 理想恋人画像
+            <span>四维 · 光谱</span>
+        </h1>
+        <div class="subhead">20道题 · 四个选项 · 自动跳转下一题</div>
+
+        <!-- 进度区 -->
+        <div class="progress-area">
+            <div class="q-counter" id="qCounter">1 / 20</div>
+            <div class="progress-bar-bg">
+                <div class="progress-fill" id="progressFill" style="width: 5%;"></div>
+            </div>
+        </div>
+
+        <!-- 动态题目区 || 结果区 默认显示题目区 -->
+        <div id="quizSection">
+            <div class="question-container" id="questionContainer">
+                <div class="question-text" id="questionText">加载题目中...</div>
+                <div class="options-grid" id="optionsContainer"></div>
+                <div class="auto-next-tip" id="autoNextTip">✨ 选择后自动跳转下一题</div>
+            </div>
+
+            <div class="nav-buttons">
+                <button id="prevBtn" disabled>◀ 上一题</button>
+                <button id="nextBtn">下一题 ▶</button>
+                <button id="restartBtn" class="restart-btn">↻ 重来</button>
+            </div>
+        </div>
+
+        <div id="resultSection" class="result-panel hidden">
+            <div class="result-badge" id="resultType">INFJ</div>
+            <div class="personality-desc" id="resultNick">「倡导者」</div>
+            <div class="detail-text" id="resultDesc">你的理想伴侣是沉静而富有洞察力的灵魂，温柔地改变世界。</div>
+            <div class="reload-icon" id="reloadTestBtn" title="重新测试">↻</div>
+            <div style="font-size:0.95rem; opacity:0.8;">点击图标 再次探索</div>
+        </div>
+
+        <footer>基于 MBTI® 倾向 · 四维度投射 · 自动切换更流畅</footer>
+    </div>
+
+    <script>
+        (function() {
+            // ----- 20道测试题 (每道题4个选项，更细致地反映MBTI维度) -----
+            const questions = [
+                "结束一周的工作，你更愿意怎么充电？",
+                "在聚会上，你通常会：",
+                "当朋友向你倾诉烦恼，你更容易：",
+                "做决定时，你更依赖：",
+                "对你来说，难以抗拒的另一半特质是：",
+                "周末约会，你更偏好：",
+                "你更容易被哪种人吸引？",
+                "遇到棘手问题，你的第一反应是：",
+                "在关系中，你最需要：",
+                "看待未来，你倾向于：",
+                "哪种夸奖会让你更开心？",
+                "如果伴侣和你意见不合，你通常会：",
+                "你对“浪漫”的理解更接近：",
+                "你的办公桌/私人物品通常：",
+                "哪种社交场景让你最舒适？",
+                "你觉得自己更容易理解：",
+                "面对突发旅行邀请，你会：",
+                "你更欣赏的伴侣类型：",
+                "当压力很大时，你更可能：",
+                "你认为爱是："
+            ];
+
+            // 每个题目对应四个选项 (每个选项映射到MBTI四个维度的倾向，0/1表示)
+            const options = [
+                [
+                    "A. 跟一群朋友热闹聚会，满血复活",
+                    "B. 和三两好友深度聊天，恢复能量",
+                    "C. 独自看书或追剧，享受安静",
+                    "D. 做点创意手工或运动，独自放松"
+                ],
+                [
+                    "A. 主动认识新朋友，话题不断",
+                    "B. 只和熟识的人待着，安静观察",
+                    "C. 在角落观察大家，偶尔参与",
+                    "D. 帮助主人张罗，照顾每个人"
+                ],
+                [
+                    "A. 理性分析问题，给出建议",
+                    "B. 先共情，给予情绪支持",
+                    "C. 默默陪伴，听对方倾诉",
+                    "D. 分享自己类似经历"
+                ],
+                [
+                    "A. 逻辑与客观事实",
+                    "B. 内心价值观与对他人的影响",
+                    "C. 当下的感受和舒适度",
+                    "D. 长远规划与目标"
+                ],
+                [
+                    "A. 聪慧机敏，能和我辩论",
+                    "B. 温柔体贴，善解人意",
+                    "C. 有趣好玩，充满新奇点子",
+                    "D. 稳重可靠，细节周到"
+                ],
+                [
+                    "A. 看展览/听讲座/户外探险",
+                    "B. 窝在家做饭看电影",
+                    "C. 参加朋友聚会或派对",
+                    "D. 一起去探索陌生街区"
+                ],
+                [
+                    "A. 充满想象力、不按常理出牌",
+                    "B. 踏实可靠、细节周到",
+                    "C. 热情开朗、感染力强",
+                    "D. 深沉内敛、思想深刻"
+                ],
+                [
+                    "A. 快速找出解决方案",
+                    "B. 先考虑大家的感受再想办法",
+                    "C. 凭直觉行动",
+                    "D. 查阅资料，系统分析"
+                ],
+                [
+                    "A. 思想的共鸣与智力刺激",
+                    "B. 情感的默契与深度陪伴",
+                    "C. 自由空间与互不干涉",
+                    "D. 共同规划未来"
+                ],
+                [
+                    "A. 憧憬各种可能性，不太爱具体计划",
+                    "B. 希望有清晰的规划和稳定感",
+                    "C. 随遇而安，看情况而定",
+                    "D. 设定目标并分解步骤"
+                ],
+                [
+                    "A. “你真聪明/真有创意”",
+                    "B. “你真贴心/真让人安心”",
+                    "C. “你真有趣/和你一起好开心”",
+                    "D. “你真靠谱/值得信赖”"
+                ],
+                [
+                    "A. 摆事实讲道理，说服对方",
+                    "B. 照顾对方情绪，适当妥协",
+                    "C. 先冷静下来，以后再说",
+                    "D. 寻求折中方案"
+                ],
+                [
+                    "A. 一起做疯狂而难忘的事",
+                    "B. 日常点滴中的用心与陪伴",
+                    "C. 充满仪式感的惊喜",
+                    "D. 自然而然的默契"
+                ],
+                [
+                    "A. 有固定的风格但常乱中有序",
+                    "B. 整洁有条理，物品归位",
+                    "C. 随心所欲，经常变换",
+                    "D. 极简主义，只留必需"
+                ],
+                [
+                    "A. 创意工作坊、兴趣社团",
+                    "B. 熟悉好友的小范围聚餐",
+                    "C. 大型音乐节或活动",
+                    "D. 安静的书店或咖啡馆"
+                ],
+                [
+                    "A. 复杂的理论和抽象概念",
+                    "B. 人们的真实故事和情感",
+                    "C. 幽默玩笑和当下乐趣",
+                    "D. 系统规律与逻辑"
+                ],
+                [
+                    "A. 说走就走，兴奋计划",
+                    "B. 需要时间准备，考虑周全",
+                    "C. 看心情，可能会拒绝",
+                    "D. 快速评估利弊再做决定"
+                ],
+                [
+                    "A. 灵活自由，不喜欢被束缚",
+                    "B. 有责任感，重视承诺",
+                    "C. 幽默风趣，会调节气氛",
+                    "D. 成熟稳重，能引导我"
+                ],
+                [
+                    "A. 独自消化，分析原因",
+                    "B. 找信赖的人倾诉寻求安慰",
+                    "C. 做点别的事转移注意",
+                    "D. 制定计划解决问题"
+                ],
+                [
+                    "A. 一场深刻的对话，灵魂共鸣",
+                    "B. 无言的陪伴，举手投足的默契",
+                    "C. 一起欢笑玩闹的快乐",
+                    "D. 共同成长，互相支持"
+                ]
+            ];
+
+            // 每个选项的四维映射 (0代表E/S/T/J, 1代表I/N/F/P)
+            const dimensionMap = [
+                { A: [0,0,0,0], B: [0,1,1,1], C: [1,0,1,0], D: [1,1,0,1] },
+                { A: [0,0,0,0], B: [1,0,1,0], C: [1,0,0,0], D: [0,1,1,1] },
+                { A: [0,0,0,0], B: [1,1,1,1], C: [1,0,1,0], D: [0,1,0,0] },
+                { A: [0,0,0,1], B: [1,1,1,1], C: [1,0,0,0], D: [0,1,0,1] },
+                { A: [0,1,0,0], B: [1,0,1,1], C: [0,0,0,0], D: [1,1,1,1] },
+                { A: [0,0,0,1], B: [1,1,1,1], C: [0,0,0,0], D: [1,1,0,1] },
+                { A: [1,1,0,1], B: [0,0,1,0], C: [0,0,0,0], D: [1,0,1,1] },
+                { A: [0,0,0,1], B: [1,1,1,1], C: [1,0,0,0], D: [0,1,0,1] },
+                { A: [0,1,0,0], B: [1,0,1,1], C: [0,0,0,0], D: [1,1,1,1] },
+                { A: [1,1,0,0], B: [0,0,1,1], C: [0,0,0,0], D: [1,1,1,1] },
+                { A: [0,1,0,0], B: [1,0,1,1], C: [0,0,0,0], D: [1,1,1,1] },
+                { A: [0,0,0,0], B: [1,1,1,1], C: [1,0,0,0], D: [0,1,0,1] },
+                { A: [1,1,0,1], B: [0,0,1,0], C: [0,0,0,0], D: [1,0,1,1] },
+                { A: [0,0,0,0], B: [1,1,1,1], C: [0,0,0,0], D: [1,0,1,0] },
+                { A: [0,1,0,1], B: [1,0,1,1], C: [0,0,0,0], D: [1,0,1,0] },
+                { A: [0,1,0,0], B: [1,0,1,1], C: [0,0,0,0], D: [0,1,1,1] },
+                { A: [1,1,1,0], B: [0,0,0,1], C: [0,0,0,0], D: [0,1,1,1] },
+                { A: [0,0,0,0], B: [1,1,1,1], C: [0,0,0,0], D: [1,0,1,1] },
+                { A: [0,0,0,1], B: [1,1,1,1], C: [0,0,0,0], D: [0,1,0,1] },
+                { A: [1,1,0,1], B: [1,0,1,0], C: [0,0,0,0], D: [0,1,1,1] }
+            ];
+
+            // 16型人格浪漫描述 (昵称 + 一句话)
+            const resultProfiles = {
+                "ISTJ": ["「物流师」", "可靠务实，你的另一半是秩序守护者，用行动表达爱意。"],
+                "ISFJ": ["「守护者」", "温柔细腻，默默记住你所有喜好，给你最暖的依靠。"],
+                "INFJ": ["「提倡者」", "深刻洞察你的内心，追求灵魂共鸣的理想主义伴侣。"],
+                "INTJ": ["「建筑师」", "理性又富有远见，与你探讨一切深度话题，共同成长。"],
+                "ISTP": ["「鉴赏家」", "随性灵活，喜欢用双手探索世界，带你体验新鲜刺激。"],
+                "ISFP": ["「探险家」", "温暖的艺术灵魂，用美感与善意填满日常。"],
+                "INFP": ["「调停者」", "善解人意，永远在乎你的感受，是治愈系伴侣。"],
+                "INTP": ["「逻辑学家」", "充满好奇心，和他/她的对话永远不会无聊。"],
+                "ESTP": ["「企业家」", "活力四射，行动派恋人，带着你享受当下。"],
+                "ESFP": ["「表演者」", "热情幽默，聚光灯下的快乐感染每一个人。"],
+                "ENFP": ["「竞选者」", "古灵精怪，拥抱可能性，带你发现世界奇妙。"],
+                "ENTP": ["「辩论家」", "机智聪慧，喜欢思想碰撞，永远有新奇点子。"],
+                "ESTJ": ["「总经理」", "天生领导者，用责任感给你足够的安全感。"],
+                "ESFJ": ["「执政官」", "热心周到，把你的小事当成大事来办。"],
+                "ENFJ": ["「主人公」", "魅力十足，善于激励，是灵魂领航员。"],
+                "ENTJ": ["「指挥官」", "果断自信，与你并肩规划宏伟未来。"]
+            };
+
+            // 当前索引、答案存储 (0-3)
+            let currentIndex = 0;
+            const userAnswers = new Array(20).fill(null);
+            
+            // 自动跳转定时器
+            let autoNextTimer = null;
+
+            // DOM 元素
+            const qCounter = document.getElementById("qCounter");
+            const progressFill = document.getElementById("progressFill");
+            const questionText = document.getElementById("questionText");
+            const optionsContainer = document.getElementById("optionsContainer");
+            const prevBtn = document.getElementById("prevBtn");
+            const nextBtn = document.getElementById("nextBtn");
+            const restartBtn = document.getElementById("restartBtn");
+            const quizSection = document.getElementById("quizSection");
+            const resultSection = document.getElementById("resultSection");
+            const resultType = document.getElementById("resultType");
+            const resultNick = document.getElementById("resultNick");
+            const resultDesc = document.getElementById("resultDesc");
+            const reloadTestBtn = document.getElementById("reloadTestBtn");
+            const autoNextTip = document.getElementById("autoNextTip");
+
+            // 清除自动跳转定时器
+            function clearAutoTimer() {
+                if (autoNextTimer) {
+                    clearTimeout(autoNextTimer);
+                    autoNextTimer = null;
+                }
+            }
+
+            // 渲染当前题目
+            function renderQuestion(index) {
+                // 清除之前的定时器，避免切换题目时误触发
+                clearAutoTimer();
+                
+                questionText.innerText = `${index+1}. ${questions[index]}`;
+                const opts = options[index];
+                let htmlStr = "";
+                for (let i = 0; i < opts.length; i++) {
+                    const checkedAttr = (userAnswers[index] === i) ? "checked" : "";
+                    htmlStr += `
+                        <div class="option-item ${userAnswers[index] === i ? "selected" : ""}" data-opt-index="${i}">
+                            <input type="radio" name="qOption" value="${i}" id="opt_${i}" ${checkedAttr}>
+                            <label for="opt_${i}" class="option-text">${opts[i]}</label>
+                        </div>
+                    `;
+                }
+                optionsContainer.innerHTML = htmlStr;
+
+                // 给每个选项div加点击事件
+                document.querySelectorAll(".option-item").forEach(div => {
+                    div.addEventListener("click", (e) => {
+                        const optIndex = parseInt(div.dataset.optIndex);
+                        selectOption(currentIndex, optIndex);
+                    });
+                });
+
+                // 更新计数器和进度
+                qCounter.innerText = `${index+1} / 20`;
+                progressFill.style.width = `${((index+1)/20)*100}%`;
+
+                // 控制上一题/下一题按钮状态
+                prevBtn.disabled = (index === 0);
+                if (index === 19) {
+                    nextBtn.innerHTML = "✨ 查看结果";
+                } else {
+                    nextBtn.innerHTML = "下一题 ▶";
+                }
+                
+                // 根据是否为最后一题调整提示文字
+                if (index === 19) {
+                    autoNextTip.innerText = "✨ 最后一题，选择后将查看结果";
+                } else {
+                    autoNextTip.innerText = "✨ 选择后自动跳转下一题";
+                }
+            }
+
+            // 选中选项
+            function selectOption(qIndex, optIndex) {
+                // 如果已经选中同一个选项，不重复触发
+                if (userAnswers[qIndex] === optIndex) return;
+                
+                // 清除之前的定时器
+                clearAutoTimer();
+                
+                // 保存答案
+                userAnswers[qIndex] = optIndex;
+                
+                // 更新当前题目的选中样式
+                renderQuestion(currentIndex);
+                
+                // 自动跳转逻辑 (最后一题则显示结果，否则下一题)
+                if (qIndex === 19) {
+                    // 最后一题，延迟后显示结果
+                    autoNextTimer = setTimeout(() => {
+                        computeAndShowResult();
+                        autoNextTimer = null;
+                    }, 600);
+                } else {
+                    // 非最后一题，延迟后跳转到下一题
+                    autoNextTimer = setTimeout(() => {
+                        // 但需要确保还在同一题且没有手动干预
+                        if (currentIndex === qIndex) {
+                            currentIndex++;
+                            renderQuestion(currentIndex);
+                        }
+                        autoNextTimer = null;
+                    }, 600);
+                }
+            }
+
+            // 上一题
+            function goPrev() {
+                if (currentIndex > 0) {
+                    clearAutoTimer();
+                    currentIndex--;
+                    renderQuestion(currentIndex);
+                }
+            }
+
+            // 下一题 或 结果
+            function goNext() {
+                clearAutoTimer();
+                if (currentIndex < 19) {
+                    currentIndex++;
+                    renderQuestion(currentIndex);
+                } else if (currentIndex === 19) {
+                    computeAndShowResult();
+                }
+            }
+
+            // 计算MBTI结果 (处理未答题目: 忽略未答)
+            function computeResult() {
+                let scores = [0,0,0,0];
+                let totalValid = [0,0,0,0];
+
+                for (let i = 0; i < userAnswers.length; i++) {
+                    const ans = userAnswers[i];
+                    if (ans === null) continue;
+                    const mapping = dimensionMap[i];
+                    let vec;
+                    if (ans === 0) vec = mapping.A;
+                    else if (ans === 1) vec = mapping.B;
+                    else if (ans === 2) vec = mapping.C;
+                    else vec = mapping.D;
+                    
+                    for (let d = 0; d < 4; d++) {
+                        if (vec[d] === 1) scores[d] += 1;
+                        totalValid[d] += 1;
+                    }
+                }
+
+                const mbti = [];
+                for (let d = 0; d < 4; d++) {
+                    if (totalValid[d] === 0) {
+                        mbti.push(0);
+                    } else {
+                        const half = totalValid[d] / 2;
+                        mbti.push(scores[d] > half ? 1 : 0);
+                    }
+                }
+
+                const first = mbti[0] === 0 ? "E" : "I";
+                const second = mbti[1] === 0 ? "S" : "N";
+                const third = mbti[2] === 0 ? "T" : "F";
+                const fourth = mbti[3] === 0 ? "J" : "P";
+                return first + second + third + fourth;
+            }
+
+            function computeAndShowResult() {
+                clearAutoTimer();
+                const type = computeResult();
+                const profile = resultProfiles[type] || ["「理想伴侣」", "你的独特光谱组合出专属于你的灵魂类型。"];
+                resultType.innerText = type;
+                resultNick.innerText = profile[0];
+                resultDesc.innerText = profile[1];
+
+                quizSection.classList.add("hidden");
+                resultSection.classList.remove("hidden");
+            }
+
+            // 重置全部
+            function restartQuiz() {
+                clearAutoTimer();
+                currentIndex = 0;
+                for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+                quizSection.classList.remove("hidden");
+                resultSection.classList.add("hidden");
+                renderQuestion(0);
+            }
+
+            // 事件绑定
+            prevBtn.addEventListener("click", goPrev);
+            nextBtn.addEventListener("click", goNext);
+            restartBtn.addEventListener("click", restartQuiz);
+            reloadTestBtn.addEventListener("click", restartQuiz);
+
+            // 初始化第一题
+            renderQuestion(0);
+        })();
+    </script>
+</body>
+</html>
